@@ -1,7 +1,7 @@
 @extends('layout')
 @section('content')
 <h1>People and departments</h1>
-<form class="card" method="post" action="{{ route('departments.store') }}">csrf
+<form class="card" method="post" action="{{ route('departments.store') }}">@csrf
 <label>New department <input name="name" required></label><button>Add department</button></form>
 <form class="card" method="post" action="{{ route ('people.store') }}">@csrf 
 <label>Name <input name="name" required></label>
@@ -9,7 +9,7 @@
 <label>Password (8 or more characters) <input type="password" name="password" required></label>
 <label>Role <select name="role"><option>staff</option><option>officer</option><option>admin</option></select></label>
 <label>Department<select name="department_id"><option value="">None</option>
-@foreach($departments as $d)<option value="{{ $d-id }}">{{ $d->name }}</option>@endforeach</select></label>
+@foreach($departments as $d)<option value="{{ $d->id }}">{{ $d->name }}</option>@endforeach</select></label>
 <button>Add user</button></form>
 <div class="card wrap"><table>
 <tr>

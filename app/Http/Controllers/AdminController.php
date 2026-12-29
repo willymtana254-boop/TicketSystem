@@ -21,7 +21,7 @@ class AdminController extends Controller
      $this->onlyAdmin();
      return
      view('admin.dashboard', [
-        'counts' =>Ticket::selectRaw('statu,count(*) as h,')->groupBy('status')->pluck( 'n' ,'status'),
+        'counts' => Ticket::selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status'),
         'departments' =>Department::orderBy('name')->get(),
         'open' => Ticket::where('status', '!=','resolved')
         ->selectRaw('department_id,count(*) as n')->groupBy('department_id')->pluck('n','department_id'),

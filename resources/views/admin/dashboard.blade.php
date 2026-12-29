@@ -11,6 +11,5 @@
     <th>Department</th>
     <th>Unfinished tickets</th>
 </tr>
-@endforeach
 </table></div>
 @endsection
