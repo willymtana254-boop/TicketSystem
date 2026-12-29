@@ -39,9 +39,13 @@ class HelpdeskController extends Controller
         elseif ($u->role !== 'admin'){
             $q->where('requester_id', $u->id);
         }
+        $filtered = $q->clone()
+
+        ->when($r->query('search'), fn($w, $s) => $w->where('title','like',"%{$s}%"))
+        ->when($r->query('status'), fn($w, $s)=> $w->where('status',$s));
         return
         view('tickets.index',[
-            'tickets' =>$q->paginate(20),
+            'tickets' =>$filtered->paginate(20)->withQueryString(),
             'departments'=>Department::orderBy('name')->get()
         ]);
     }

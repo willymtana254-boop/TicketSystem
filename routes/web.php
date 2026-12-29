@@ -1,4 +1,5 @@
 <?php
+use App\Http\Controllers\AdminController as A;
 use App\Http\Controllers\HelpdeskController as H;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +13,12 @@ Route::middleware('auth')->group(function() {
     Route::post('/tickets',[H::class,'store'])->name('tickets.store');
     Route::get('/tickets/{ticket}',[H::class,'show'])->name('tickets.show');
     Route::patch('/tickets/{ticket}',[H::class,'update'])->name('tickets.update');
+    Route::patch('/tickets/{ticket}/assign', [A::class,'assign'])->name('tickets.assign');
     Route::get('/rotations',[H::class,'rotations'])->name('rotations.index');
     Route::post('/rotations',[H::class,'generate'])->name('rotations.generate');
+    Route::get('/dashboard',[A::class,'dashboard'])->name('dashboard');
+    Route::get('/people',[A::class,'people'])->name('people');
+    Route::post('/people',[A::class,'storeUser'])->name('people.store');
+    Route::patch('/people/{user}',[A::class,'resetPassword'])->name('people.password');
+    Route::post('/departments',[A::class,'storeDepartment'])->name('departments.store');
 });
