@@ -10,13 +10,13 @@
         <th>Average hours</th>
     </tr>
     @foreach($rows as $row)
-    <tr>
-        <td>{{ $row['name'] }}</td>
-        <td>{{ $row['total'] }}</td>
-        <td>{{ $row['resolved'] }}</td>
-        <td>{{ $row['hours'] }}</td>
-        <td>{{ $row['rating'] ?: '-'}}</td>
-    </tr>
-endforeach
+        <tr>
+            <td>{{ $row['name'] }}</td>
+            <td>{{ $row['total'] }}</td>
+            <td>{{ $row['resolved'] }}</td>
+            <td>{{ $row['hours'] }}</td>
+            <td>{{ $row['rating'] ?: '-'}}</td>
+        </tr>
+   @endforeach
 </table></div>
 @endsection

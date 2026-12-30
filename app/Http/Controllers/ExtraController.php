@@ -14,7 +14,7 @@ class ExtraController extends Controller
         app(HelpdeskController::class)->authorizeTicket($ticket);
         abort_unless($ticket->attachment, 404);
 
-        return Storage::disk('local')->response($ticket->attachment);
+        return Storage::disk('local')->user($ticket->attachment);
     }
 
     public function rate(Request $r, Ticket $ticket)
@@ -49,7 +49,7 @@ class ExtraController extends Controller
 
     public function report()
     {
-        abort_unless(auth()->user()->role === 'admin', 403);
+        abort_unless(auth()->User()->role === 'admin', 403);
         $tickets = Ticket::all()->groupBy('department_id');
 
         $rows = Department::orderBy('name')->get()->map(function ($d) use ($tickets) {

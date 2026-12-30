@@ -10,7 +10,7 @@ return  new class extends Migration
         Schema::table('tickets',function (Blueprint $t) {
             $t->string('category')->default('Other');
             $t->string('attachment')->nullable();
-            $t->unsignedTinyInterger('rating')->nullable();
+            $t->unsignedTinyInteger('rating')->nullable();
             $t->timestamp('due_at')->nullable();
         });
 
