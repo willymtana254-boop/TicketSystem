@@ -4,7 +4,7 @@
 
 <details class="card">
     <summary>Report a problem</summary>
-    <form method="post" action="{{ route('tickets.store') }}">
+    <form method="post" action="{{ route('tickets.store') }}" enctype="multipart/form-data">
         @csrf
         <label>Title <input name="title" required></label>
         <label>Department
@@ -21,6 +21,8 @@
                 <option>high</option>
             </select>
         </label>
+        <label>Category <select name="category">@foreach(['Network','Printer','Software','Hardware','Email','other'] as $c)<option>{{ $c }}</option>@endforeach</select></label>
+        <label>Screenshot (optional,up to 2 MB) <input type="file" name="attachment" accept="image/*"></label>
         <label>What happened? <textarea name="description" required></textarea></label>
         <button>Submit ticket</button>
     </form>

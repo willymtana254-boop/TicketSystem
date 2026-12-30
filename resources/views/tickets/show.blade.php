@@ -8,6 +8,12 @@
     </p>
     <p>{{ $ticket->department->name }}. Requested by {{ $ticket->requester->name }}. Officer: {{ $ticket->officer?->name ?? 'Unassigned' }}.</p>
     <p>{{ $ticket->description }}</p>
+    <p>Category:
+        {{ $ticket->category }}. Due:{{ $ticket-> due_at?->timezone('Africa/Nairobi')->format('j M Y,H:i') ?? 'not set'}}
+        @if($ticket->isOverdue())<span class="badge high">overdue</span>@endif</p>
+        @if($ticket->attachment)<p><a href="{{ route('tickets.attachment',$ticket) }}" target="_blank">View screenshot</a>
+    </p>
+    @endif
 </div>
 
 @if(auth()->user()->role === 'admin')
@@ -45,5 +51,18 @@
         @endif
         <button>Save</button>
     </form>
+</div>
+@if ($ticket->status === 'resolved' && $ticket->requester_id === auth()->id())
+    <form class="card" method="post" action="{{ route('tickets.rate',$ticket) }}">@csrf @method('PATCH')
+        <label>Rate the help(5 is best)<select name="rating">@foreach([5,4,3,2,1] as $n)<option
+        @selected($ticket ->rating == $n)>{{ $n }}</option>@endforeach</select>
+        </label>
+    <button>Send rating</button>
+    </form>
+endif
+<div class="card"><h3>History</h3>
+@foreach(Illuminate\Support\Facades\DB::table('ticket_logs')->where('ticket_id',$ticket->id)->orderBy('id')->get() as $log)
+<p>{{ \Carbon\Carbon::parse($log->created_at)->timezone('Africa/Nairobi')->format('j M,H:i') }}:{{ $log->entry }}</p>
+@endforeach
 </div>
 @endsection

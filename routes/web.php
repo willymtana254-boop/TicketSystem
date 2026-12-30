@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\AdminController as A;
+use App\Http\Controllers\ExtraController as E;
 use App\Http\Controllers\HelpdeskController as H;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,11 @@ Route::middleware('auth')->group(function() {
     Route::get('/tickets/{ticket}',[H::class,'show'])->name('tickets.show');
     Route::patch('/tickets/{ticket}',[H::class,'update'])->name('tickets.update');
     Route::patch('/tickets/{ticket}/assign', [A::class,'assign'])->name('tickets.assign');
+    Route::get('/tickets/{ticket}/attachment',[E::class,'attachment'])->name('tickets.attachment');
+    Route::patch('/tickets/{tickets}/rate',[E::class,'rate'])->name('tickets.rate');
+    Route::post('/solutions',[E::class,'storesolution'])->name('solutions.store');
+    Route::get('/solutions',[E::class,'solutions'])->name('solutions');
+    Route::get('/report',[E::class,'report'])->name('report');
     Route::get('/rotations',[H::class,'rotations'])->name('rotations.index');
     Route::post('/rotations',[H::class,'generate'])->name('rotations.generate');
     Route::get('/dashboard',[A::class,'dashboard'])->name('dashboard');
