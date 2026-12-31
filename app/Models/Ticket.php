@@ -3,6 +3,7 @@ namespace App\Models;
 
 use App\Notifications\TicketUpdate;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\Sms;
 use App\Notifications\TicketSubmitted;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\DB;
@@ -10,13 +11,38 @@ use Illuminate\Support\Facades\DB;
 class Ticket extends Model
 {
     protected $guarded = [];
-    protected $casts = [ 'resolved_at'=>'datetime'];
+    protected $casts = 
+    [ 'resolved_at'=>'datetime',
+    'due_at' => 'datetime',
+    'waiting_since' => 'datetime'];
 
     protected static function booted(): void
     {
         static::creating(function(Ticket $ticket) {
             $hours = ['high'=> 4,'medium' => 24, 'low' => 72][$ticket->priority] ?? 24;
             $ticket->due_at = now()->addHours($hours);
+        });
+
+        static::creating(function(Ticket $ticket) {
+            $hours = ['high' => 4, 'medium' => 24, 'low'=>72]
+                                    [$ticket->priority] ?? 24;
+            $ticket->due_at = now()->addHours($hours);
+        });
+
+        static::updating(function(Ticket $ticket) {
+            if(! $ticket->isDirty('status')) {
+                return;
+            }
+            // The deadline pauses while a ticket is waiting
+            if ($ticket->status === ('waiting')) {
+                $ticket->waiting_since = now();    
+            } elseif
+            ($ticket->waiting_since) {
+                $ticket->due_at = $ticket->due_at?->addSeconds((int)
+                $ticket->waiting_since->diffInSeconds(now()));
+
+                $ticket->waiting_since = null;
+            }
         });
     
         //rescue() stops a mail failure from breaking the page
@@ -62,7 +88,8 @@ class Ticket extends Model
 
     public function isOverdue():bool
     {
-        return $this->status !== 'resolved' && $this->due_at?->isPast();
+        return! in_array($this->status,['resolved','waiting']) &&
+        $this->due_at?->isPast();
     }
 
     public function department() { return $this->belongsTo(Department::class); }

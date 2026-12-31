@@ -14,7 +14,7 @@ class ExtraController extends Controller
         app(HelpdeskController::class)->authorizeTicket($ticket);
         abort_unless($ticket->attachment, 404);
 
-        return Storage::disk('local')->user($ticket->attachment);
+        return Storage::disk('local')->response($ticket->attachment);
     }
 
     public function rate(Request $r, Ticket $ticket)
@@ -65,6 +65,11 @@ class ExtraController extends Controller
             ];
         });
 
-        return view('report', compact('rows'));
+        $assets = Ticket::whereNotNull('asset_tag')->selectRaw('asset_tag, count(*) as n')
+        ->groupBy('asset_tag')->orderByDesc('n')->limit(10)->get();
+
+        return view('report',compact('rows','assets'));
+
+    
     }
 }
